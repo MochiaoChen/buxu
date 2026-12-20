@@ -27,6 +27,7 @@ import {
   X,
 } from 'lucide-react'
 import { basicSetup } from 'codemirror'
+import { beginnerCompletion } from './completion'
 import { StateEffect, StateField, Compartment } from '@codemirror/state'
 import { EditorView, keymap, Decoration } from '@codemirror/view'
 import { indentWithTab } from '@codemirror/commands'
@@ -100,6 +101,7 @@ function Editor({ initial, onChange, action, editorRef }) {
       parent: root.current,
       extensions: [
         basicSetup,
+        beginnerCompletion,
         traceDecoration,
         editorStyle,
         python(),
