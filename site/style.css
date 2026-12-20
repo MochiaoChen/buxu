@@ -906,7 +906,7 @@ pre {
   width: max-content;
   min-width: 100%;
 }
-.source span:first-child {
+.source > div > span:first-child {
   display: inline-block;
   text-align: right;
   color: var(--dim);
@@ -1659,7 +1659,7 @@ dd {
   overflow-wrap: anywhere;
   min-height: 1.65em;
 }
-.source span:first-child {
+.source > div > span:first-child {
   margin-right: 15px;
 }
 .source .highlight {

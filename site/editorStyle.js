@@ -4,12 +4,12 @@ import { tags as t } from '@lezer/highlight'
 
 // basicSetup registers the default highlighter as a fallback. A regular
 // highlighter takes precedence, regardless of the order of the extensions.
-const pythonTokens = HighlightStyle.define([
-  { tag: [t.keyword, t.modifier], color: 'var(--keyword)' },
-  { tag: [t.number, t.bool, t.null, t.atom], color: 'var(--numeric)' },
-  { tag: [t.string, t.docString], color: 'var(--string)' },
-  { tag: [t.escape, t.meta], color: 'var(--spot)' },
-  { tag: [t.comment], color: 'var(--dim)' },
+export const pythonTokens = HighlightStyle.define([
+  { tag: [t.keyword, t.modifier], class: 'py-keyword' },
+  { tag: [t.number, t.bool, t.null, t.atom], class: 'py-numeric' },
+  { tag: [t.string, t.docString], class: 'py-string' },
+  { tag: [t.escape, t.meta], class: 'py-spot' },
+  { tag: [t.comment], class: 'py-dim' },
   {
     tag: [
       t.function(t.definition(t.variableName)),
@@ -18,10 +18,12 @@ const pythonTokens = HighlightStyle.define([
       t.typeName,
       t.className,
     ],
-    color: 'var(--func)',
+    class: 'py-func',
   },
-  { tag: [t.name, t.operator, t.punctuation], color: 'var(--ink)' },
-  { tag: t.invalid, textDecoration: 'underline wavy var(--spot)' },
+  { tag: [t.name, t.punctuation], class: 'py-ink' },
+  { tag: t.operator, class: 'py-keyword' },
+  { tag: t.standard(t.variableName), class: 'py-func' },
+  { tag: t.invalid, class: 'py-invalid' },
 ])
 
 // Palette changes are inherited from :root. Keep this extension installed
@@ -48,7 +50,7 @@ const chrome = EditorView.theme({
     outlineOffset: '-1px',
     borderRadius: '2px',
   },
-  '.cm-nonmatchingBracket': { textDecoration: 'underline wavy var(--spot)' },
+  '.cm-nonmatchingBracket': { class: 'py-invalid' },
   '.cm-foldPlaceholder': {
     color: 'var(--dim)',
     backgroundColor: 'var(--soft)',

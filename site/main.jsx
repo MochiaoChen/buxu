@@ -52,6 +52,14 @@ import {
 } from './model.js'
 const Checkpoint = React.lazy(() => import('./Checkpoint.jsx'))
 const FirstLesson = React.lazy(() => import('./FirstLesson.jsx'))
+const PythonCode = React.lazy(() => import('./PythonCode.jsx'))
+function SavedCode({ code }) {
+  return (
+    <pre>
+      <React.Suspense fallback={code}><PythonCode code={code} /></React.Suspense>
+    </pre>
+  )
+}
 const Workspace = React.lazy(() => import('./workspace.jsx'))
 import './style.css'
 import './appearance.css'
@@ -583,11 +591,11 @@ function Exam() {
                 <ChevronDown />
               </summary>
               <p>最后提交</p>
-              <pre>{h.submitted[n] || '未提交'}</pre>
+              {h.submitted[n] ? <SavedCode code={h.submitted[n]} /> : <pre>未提交</pre>}
               {h.drafts[n] !== h.submitted[n] && h.drafts[n] && (
                 <>
                   <p>最后草稿</p>
-                  <pre>{h.drafts[n]}</pre>
+                  <SavedCode code={h.drafts[n]} />
                 </>
               )}
               <a className="btn" href={'#p/' + n + '/learn'}>

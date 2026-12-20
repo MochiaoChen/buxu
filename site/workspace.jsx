@@ -37,6 +37,7 @@ import DOMPurify from 'dompurify'
 import Motion from './Motion'
 import { LanguageChoice } from './Appearance'
 import './theatre.css'
+import PythonCode, { pythonLines } from './PythonCode'
 import { editorStyle } from './editorStyle'
 import Geometry from './Geometry'
 import a from './lessons/one'
@@ -198,6 +199,7 @@ function Controls({ n, i, seek, play, set, duration = 2000 }) {
 }
 function Source({ p, line, follow = false }) {
   const box = useRef()
+  const lines = React.useMemo(() => pythonLines(p.ref), [p.ref])
   useEffect(() => {
     if (!follow) return
     const el = box.current,
@@ -206,7 +208,7 @@ function Source({ p, line, follow = false }) {
   }, [line, follow])
   return (
     <div className="source" ref={box}>
-      {p.ref.split('\n').map((l, i) => (
+      {lines.map((l, i) => (
         <div key={i} className={i + 1 === line ? 'highlight' : ''}>
           <span>{i + 1}</span>
           <span className="lineText">{l}</span>
@@ -536,7 +538,7 @@ function Trace({ data, focus }) {
         </b>
         <small>{data.trace.length === 160 ? '仅展示前 160 步' : '语句执行前的变量'}</small>
       </div>
-      <pre>{data.code.split('\n')[f.line - 1]}</pre>
+      <pre><PythonCode code={data.code} line={f.line} /></pre>
       <div className="flex wrapline">
         {Object.entries(f.vars).map(([k, x]) => (
           <code className={i && data.trace[i - 1].vars[k] !== x ? 'change' : ''} key={k}>
@@ -1060,7 +1062,7 @@ export default function Workspace({ p, exam, initial }) {
                   </a>
                 )}
                 <p>{g.intro}</p>
-                <pre className="guideCode">{current()}</pre>
+                <pre className="guideCode"><PythonCode code={current()} /></pre>
                 <div className="note">
                   <b>动手试试</b>
                   <p>{g.task}</p>
