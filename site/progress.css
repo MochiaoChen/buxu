@@ -1,0 +1,449 @@
+.progressStrip,
+.levelChoice,
+.goTrain,
+.calendarCaption,
+.calendarCaption span,
+.badgeItem,
+.rewardPop {
+  display: flex;
+  align-items: center;
+}
+.progressStrip,
+.goTrain,
+.calendarCaption {
+  justify-content: space-between;
+}
+.progressStrip {
+  min-height: 60px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+.progressStrip .flex {
+  gap: 22px;
+}
+.levelChoice {
+  gap: 8px;
+  position: relative;
+  min-height: 42px;
+  color: var(--text);
+  font-size: 14px;
+}
+.levelChoice:hover,
+.levelChoice:focus-within,
+.goTrain:hover {
+  color: var(--spot);
+}
+.levelChoice select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.levelChoice:focus-within {
+  outline: 2px solid var(--spot);
+  outline-offset: 3px;
+}
+.levelChoice svg.lucide,
+.progressStrip .lucide {
+  width: 16px;
+  height: 16px;
+}
+.progressStrip .textLink,
+.stamp {
+  font-size: 14px;
+  min-height: 42px;
+  gap: 7px;
+}
+.runDays {
+  color: var(--dim);
+  border-left: 1px solid var(--line);
+  padding-left: 15px;
+  margin-left: 9px;
+}
+.stamp:not([disabled]) {
+  color: var(--spot);
+}
+.stamp:disabled {
+  color: var(--dim);
+  opacity: 1;
+}
+.home .columns {
+  margin-top: 25px;
+}
+.noticeArea {
+  position: fixed;
+  z-index: 110;
+  top: 14px;
+  inset-inline: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+.rewardPop {
+  max-width: 94vw;
+  gap: 10px;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px #0002;
+  animation: rewardSlide 3s both;
+}
+.rewardPop svg,
+.rewardPop b {
+  color: var(--spot);
+  flex-shrink: 0;
+}
+@keyframes rewardSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  10%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.achievement header {
+  padding: 48px 0 30px;
+}
+.achievement h1 {
+  font: 550 36px/1.3 var(--serif);
+  letter-spacing: -0.04em;
+}
+.achievement h2 {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.achievement small {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.scoreList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 29px 0;
+  border-block: 1px solid var(--line);
+}
+.scoreList strong {
+  display: block;
+  letter-spacing: -0.03em;
+  font-size: 40px;
+  font-weight: 480;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.scoreList > div:first-child strong {
+  color: var(--spot);
+}
+.scoreList strong small {
+  margin-left: 6px;
+  font-size: 15px;
+}
+.boardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: 9%;
+  padding: 24px 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+.levelLine {
+  display: flex;
+  gap: 4px;
+  color: var(--dim);
+  margin: 20px 0 28px;
+}
+.levelLine span {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+}
+.levelLine i {
+  display: block;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--line);
+  margin-bottom: 7px;
+}
+.levelLine .target {
+  color: var(--spot);
+  font-weight: 620;
+}
+.levelLine .target i {
+  background: var(--spot);
+  animation: levelFill 0.45s ease-out;
+}
+@keyframes levelFill {
+  from {
+    transform: scaleX(0.25);
+  }
+}
+.goTrain {
+  font-size: 20px;
+  font-weight: 550;
+  gap: 12px;
+}
+.goTrain svg.lucide {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.achievement p {
+  margin: 8px 0 13px;
+  font-size: var(--measure);
+  line-height: 1.7;
+  color: var(--text);
+}
+.achievement details {
+  border: none;
+  padding: 0;
+  margin: 7px 0 0;
+}
+.achievement summary {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--dim);
+  min-height: 38px;
+}
+.achievement summary:hover,
+.personal small a:hover {
+  color: var(--spot);
+}
+.achievement .activityCalendar h2 {
+  line-height: 42px;
+}
+.dayGraph {
+  gap: 12px;
+  margin: 17px 0 14px;
+  max-width: 390px;
+}
+.dayGrid,
+.daysOfWeek {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 5px;
+}
+.daysOfWeek {
+  align-self: stretch;
+  text-align: center;
+}
+.daysOfWeek small {
+  font-size: 11px;
+  line-height: 1;
+  align-self: center;
+}
+.dayGrid {
+  width: 100%;
+  grid-template-columns: repeat(12, 1fr);
+}
+.dayGrid button,
+.calendarCaption i {
+  border: 0;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  width: 100%;
+  padding: 0;
+}
+.dayGrid button:hover,
+.dayGrid button[aria-pressed='true'] {
+  outline: 1.5px solid var(--spot);
+  outline-offset: 1px;
+}
+.heat0 {
+  background: var(--soft);
+}
+.heat1 {
+  background: color-mix(in srgb, var(--spot) 30%, var(--soft));
+}
+.heat2 {
+  background: color-mix(in srgb, var(--spot) 60%, var(--soft));
+}
+.heat3 {
+  background: var(--spot);
+}
+.calendarCaption i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.calendarCaption span {
+  gap: 4px;
+}
+.badgeHead {
+  margin: 30px 0 12px;
+}
+.badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 4%;
+}
+.badgeItem {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+  gap: 13px;
+}
+.badgeItem b {
+  font-size: 15px;
+  font-weight: 540;
+}
+.badgeItem small {
+  display: block;
+  margin-top: 3px;
+}
+.badgeItem span {
+  margin-left: auto;
+  color: var(--dim);
+  font: 12px var(--code);
+}
+.badgeItem .sig {
+  width: 45px;
+  flex-shrink: 0;
+  color: var(--dim);
+  opacity: 0.65;
+}
+.lit .sig,
+.lit span {
+  color: var(--spot);
+  opacity: 1;
+}
+.lit .sig {
+  animation: orbitIn 0.68s cubic-bezier(0.21, 0.67, 0.3, 1);
+}
+@keyframes orbitIn {
+  from {
+    transform: rotate(-45deg) scale(0.68);
+    opacity: 0.3;
+  }
+}
+.achievement .rules {
+  margin-top: 22px;
+}
+.output .nextPlan {
+  line-height: 1.65;
+  color: var(--text);
+  font-size: 14px;
+  margin: 10px 0;
+  max-width: 55em;
+}
+.output .nextPlan a {
+  color: var(--spot);
+  font-weight: 520;
+}
+@media (max-width: 1190px) {
+  .badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .boardGrid {
+    gap: 6%;
+  }
+}
+@media (max-width: 760px) {
+  .achievement header {
+    padding: 22px 0 19px;
+  }
+  .achievement h1 {
+    font-size: 27px;
+  }
+  .scoreList {
+    padding: 20px 0;
+    gap: 5px;
+  }
+  .scoreList strong {
+    font-size: clamp(21px, 6vw, 32px);
+    margin-top: 6px;
+  }
+  .scoreList strong small {
+    margin-left: 3px;
+    font-size: 12px;
+  }
+  .scoreList small {
+    font-size: 12px;
+  }
+  .boardGrid {
+    display: block;
+    padding: 13px 0 24px;
+  }
+  .activityCalendar {
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+    padding-top: 18px;
+  }
+  .levelLine {
+    margin: 12px 0 18px;
+  }
+  .progressStrip {
+    min-height: 54px;
+  }
+  .progressStrip .flex {
+    gap: 14px;
+  }
+  .runDays,
+  .progressStrip .textLink svg.lucide-arrow-up-right {
+    display: none;
+  }
+  .progressStrip .textLink,
+  .levelChoice {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .badgeItem {
+    padding: 16px 0;
+  }
+  .badgeItem .sig {
+    width: 40px;
+  }
+  .home .columns {
+    margin-top: 17px;
+  }
+  .dayGraph,
+  .calendarCaption {
+    max-width: 420px;
+  }
+}
+@media (max-width: 600px) {
+  .badges {
+    display: block;
+  }
+}
+@media (max-width: 385px) {
+  .progressStrip .flex {
+    gap: 9px;
+  }
+  .progressStrip .textLink svg.lucide,
+  .progressStrip .levelChoice svg:first-child {
+    display: none;
+  }
+}
+.achievement .displayOptions {
+  margin-top: 18px;
+}
+.displayOptions label {
+  color: var(--text);
+  font-size: 15px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.displayOptions input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--spot);
+}
+.achievement .rules {
+  margin-top: 0;
+}

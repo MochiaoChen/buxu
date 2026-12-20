@@ -1,0 +1,11 @@
+Python runtime and standard library
+
+Pyodide 314.0.8
+Source    https://github.com/pyodide/pyodide/tree/314.0.8
+License   https://github.com/pyodide/pyodide/blob/314.0.8/LICENSE
+Local     pyodide/LICENSE
+
+CPython 3.14.2
+Source    https://github.com/python/cpython/tree/v3.14.2
+License   https://github.com/python/cpython/blob/v3.14.2/LICENSE
+Local     cpython/LICENSE

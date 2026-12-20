@@ -1,0 +1,694 @@
+/* A single stage in both reading modes. Keep the editor mounted with the learner's undo history. */
+@media (min-width: 761px) {
+  .watching .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .watching .resizer,
+  .watching .write {
+    display: none;
+  }
+  .watching .pane.read {
+    border-color: transparent;
+    border-radius: 0;
+  }
+  .watching .reader {
+    padding: 20px clamp(20px, 4vw, 60px) 60px;
+  }
+  .watching .bar,
+  .watching .tabs {
+    padding-inline: max(18px, calc(50% - 564px));
+  }
+  .watching .tabs {
+    gap: 30px;
+  }
+  .watching .openDesk {
+    margin-left: auto;
+    color: var(--spot);
+  }
+}
+.watching .reader > :is(.over, h2) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+.watching .reader .theatre {
+  --scene: var(--panel);
+  --paper: var(--scene);
+  max-width: 1130px;
+  margin: auto;
+  outline: none;
+  color: var(--ink);
+}
+.watching .reader .theatre.bigplay {
+  max-width: none;
+  padding: clamp(16px, 3.8vh, 54px) max(5%, calc((100vw - 1180px) / 2)) 56px;
+  z-index: 100;
+  overscroll-behavior: contain;
+}
+.reader .theatre .playerHead {
+  height: auto;
+  min-height: 36px;
+  gap: 12px;
+  margin: 0 auto;
+  width: 100%;
+  order: 0;
+}
+.reader .theatre .playerHead > b {
+  font-size: calc(var(--measure) + 1px);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  font-weight: 610;
+  text-wrap: balance;
+}
+.playerHead b span {
+  font-size: 13px;
+  letter-spacing: 0.015em;
+  font-weight: 500;
+  color: var(--dim);
+  margin-right: 16px;
+}
+.theatre .playerHead .flex {
+  gap: 22px;
+  color: var(--dim);
+  flex-shrink: 0;
+}
+.theatre .playerHead .textLink {
+  gap: 7px;
+  color: inherit;
+  min-height: 40px;
+}
+.theatre .playerHead .textLink:hover {
+  color: var(--spot);
+}
+.theatre .playerHead .ico svg {
+  width: 19px;
+  height: 19px;
+}
+.watching .reader .theatre .aim {
+  font-size: clamp(calc(var(--measure) + 6px), 2.1vw, 32px);
+  font-weight: 610;
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+  max-width: 32em;
+  text-wrap: balance;
+  text-align: center;
+  margin: clamp(8px, 2.3vh, 26px) auto 12px;
+  order: 0;
+}
+.watching .reader .bigplay .aim {
+  font-size: clamp(26px, 2.5vw, 40px);
+  margin-top: clamp(16px, 4vh, 56px);
+}
+.watching .reader .theatre .studio {
+  margin: 0;
+  display: block;
+  order: 0;
+}
+.watching .theatre .diagram {
+  background: none;
+  border: none;
+  border-radius: 0;
+  max-width: 920px;
+  margin: 0 auto;
+  min-width: 0;
+  overflow: visible;
+}
+.watching .theatre .diagram:focus-visible {
+  outline: 1px solid var(--line);
+  outline-offset: 5px;
+  border-radius: 16px;
+}
+.visualStage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  min-height: clamp(216px, 33dvh, 410px);
+  padding: 12px 0;
+  user-select: none;
+}
+.bigplay .visualStage {
+  min-height: clamp(270px, 43dvh, 550px);
+}
+.visualStage > * {
+  width: 100%;
+  min-width: 0;
+}
+.visualStage > svg {
+  width: 100%;
+  max-width: 660px;
+  max-height: clamp(240px, 36vh, 450px);
+  display: block;
+  margin: auto;
+}
+.bigplay .visualStage > svg {
+  max-height: clamp(300px, 44dvh, 520px);
+}
+.theatre[data-algo='121'] .visualStage > svg {
+  max-width: 760px !important;
+}
+.bigplay[data-algo='121'] .visualStage > svg {
+  max-width: 920px !important;
+}
+.reader .theatre :is(.explain, .reserveCaption) {
+  margin: 0 auto;
+  background: none;
+  text-align: center;
+  padding: 5px 6px 12px;
+  min-height: calc(5.7 * var(--measure));
+  max-width: 700px;
+  text-wrap: balance;
+}
+.reader .theatre :is(.explain, .reserveCaption) b {
+  font-weight: 620;
+  font-size: calc(var(--measure) + 6px);
+  letter-spacing: -0.022em;
+  line-height: 1.45;
+}
+.reader .theatre :is(.explain, .reserveCaption) p {
+  margin: 7px auto 0;
+  font-size: calc(var(--measure) + 1px);
+  line-height: 1.65;
+  color: var(--text);
+}
+.theatre .controls,
+.lessonActions,
+.afterLesson {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 720px;
+}
+.theatre .controls {
+  padding: 0;
+  background: none;
+}
+.theatre .controls input {
+  display: block;
+  height: 26px;
+  margin: 0 0 4px;
+  appearance: none;
+  background: none;
+  touch-action: pan-y;
+}
+.theatre .controls input::-webkit-slider-runnable-track {
+  border-radius: 8px;
+  height: 4px;
+  background: var(--line);
+  overflow: visible;
+}
+.theatre .controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-top: -5px;
+  background: var(--spot);
+  transition: transform 0.16s;
+}
+.theatre .controls input:hover::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+.theatre .controls input::-moz-range-progress {
+  background: var(--spot);
+  height: 4px;
+}
+.theatre .controls input::-moz-range-track {
+  background: var(--line);
+  height: 4px;
+}
+.theatre .controls input::-moz-range-thumb {
+  background: var(--spot);
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+}
+.theatre .controls {
+  position: relative;
+}
+.theatre .controls:before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: var(--played);
+  background: var(--spot);
+  height: 4px;
+  border-radius: 8px;
+}
+.theatre .controls > .flex {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.theatre .controls .flex > .flex {
+  grid-area: 1/2;
+  gap: 14px;
+}
+.theatre .controls .ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.theatre .controls .round {
+  background: var(--spot);
+  color: var(--onspot);
+  width: 48px;
+  height: 48px;
+}
+.theatre .controls .round:hover {
+  transform: scale(1.055);
+}
+.theatre .controls .ico svg {
+  height: 20px;
+  width: 20px;
+}
+.theatre .controls .mono {
+  grid-area: 1/1;
+  font:
+    520 15px Inter,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+.theatre .controls .speed {
+  justify-self: end;
+  color: var(--dim);
+  font-size: 15px;
+  min-height: 44px;
+  padding-inline: 12px;
+  margin-right: -12px;
+}
+.theatre .controls .speed:hover {
+  color: var(--spot);
+}
+.theatre .lessonActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 0;
+  margin-top: 24px;
+}
+.theatre .lessonActions .textLink {
+  color: var(--text);
+  gap: 9px;
+  min-height: 42px;
+  font-size: 15px;
+}
+.theatre .lessonActions .textLink:hover {
+  color: var(--spot);
+}
+.theatre .lessonActions .btn {
+  margin: 0;
+  border-radius: 24px;
+  padding-inline: 18px;
+  gap: 10px;
+}
+.afterLesson {
+  padding: 16px 0 24px;
+}
+.afterLesson .predictionBox {
+  margin: 22px 0;
+}
+.theatre .source {
+  background: var(--soft);
+  border-radius: 13px;
+  font-size: var(--codeSize);
+  max-height: 45dvh;
+  overflow: auto;
+}
+.theatre .companion {
+  min-width: 0;
+  max-width: 720px;
+  margin: 20px auto;
+}
+@media (min-width: 970px) {
+  .watching .reader .theatre.withCode .studio {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 42px;
+  }
+  .theatre.withCode .companion {
+    align-self: center;
+    margin: 0;
+    width: 100%;
+  }
+  .theatre.withCode .diagram {
+    width: 100%;
+  }
+  .theatre.withCode .lessonActions,
+  .theatre.withCode .afterLesson {
+    max-width: 100%;
+  }
+  .theatre.withCode .predictionBox {
+    max-width: 720px;
+  }
+}
+@media (max-width: 760px) {
+  .watching .tabs .openDesk {
+    display: none;
+  }
+  .watching .reader .theatre {
+    display: flex;
+    gap: 0;
+  }
+  .watching .reader .theatre.bigplay {
+    padding: 12px 18px max(28px, env(safe-area-inset-bottom));
+  }
+  .reader .theatre .playerHead {
+    order: 0;
+    gap: 6px;
+  }
+  .reader .theatre .playerHead > b {
+    font-size: var(--measure);
+  }
+  .playerHead b span {
+    display: none;
+  }
+  .reader .theatre .playerHead .flex {
+    gap: 10px;
+  }
+  .watching .reader .theatre .aim,
+  .watching .reader .theatre.bigplay .aim {
+    font-size: calc(var(--measure) + 4px);
+    margin: 18px auto 8px;
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+  }
+  .watching .reader .theatre.bigplay .aim {
+    margin-top: clamp(28px, 5vh, 46px);
+    font-size: calc(var(--measure) + 6px);
+  }
+  .visualStage {
+    min-height: clamp(185px, 28dvh, 320px);
+    padding: 12px 0;
+  }
+  .bigplay .visualStage {
+    min-height: clamp(200px, 32dvh, 360px);
+  }
+  .reader .theatre :is(.explain, .reserveCaption) {
+    min-height: calc(6.5 * var(--measure));
+    padding: 4px 0 9px;
+  }
+  .reader .theatre :is(.explain, .reserveCaption) b {
+    font-size: calc(var(--measure) + 3px);
+  }
+  .reader .theatre :is(.explain, .reserveCaption) p {
+    font-size: var(--measure);
+    margin-top: 6px;
+  }
+  .theatre .controls .flex > .flex {
+    gap: 5px;
+  }
+  .theatre .lessonActions {
+    margin-top: 17px;
+    padding-top: 14px;
+  }
+  .theatre .lessonActions .textLink {
+    font-size: 14px;
+  }
+  .theatre .lessonActions .btn {
+    font-size: 14px;
+    padding-inline: 14px;
+  }
+  .theatre .controls .mono,
+  .theatre .controls .speed {
+    font-size: 14px;
+  }
+}
+/* The data decide the number of slots. Reserve room for labels before sizing the numbers. */
+.visualStage .motionRows {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 830px;
+  overflow: visible;
+  padding: 0;
+  min-height: 0;
+}
+.motionRows .lines {
+  --key: clamp(56px, calc(var(--label-units) * 17px + 20px), 130px);
+  --free: calc(100cqw - 2 * var(--key) - 4px);
+  --space: clamp(2px, 0.72cqw, 6px);
+  --unit-limit: clamp(26px, calc(205px / var(--depth) + 9px), 115px);
+  --slot: min(var(--unit-limit), calc(var(--free) / var(--slots)));
+  padding: 6px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  display: grid;
+  gap: clamp(12px, 2vh, 22px);
+}
+.motionRows.plain .lines {
+  --key: 0px;
+}
+.motionRows.tight .lines {
+  gap: 9px;
+}
+.motionRows.pattern .lines {
+  gap: 5px;
+}
+.motionRows .lines .track {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--key) minmax(0, 1fr) var(--key);
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  margin: 0;
+  align-items: center;
+}
+.motionRows .lines .track.marked {
+  padding-bottom: 24px;
+}
+.motionRows .track .lab {
+  width: auto;
+  text-align: right;
+  padding: 0 12px 0 0;
+  color: var(--dim);
+  font-size: clamp(14px, 2.1cqw, 17px);
+  line-height: 1.35;
+  font-weight: 500;
+  word-break: break-word;
+}
+.motionRows.plain .track .lab {
+  visibility: hidden;
+}
+.motionRows .digits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --dist: min(calc(var(--free) / var(--count)), max(var(--slot), calc(var(--max-type) * var(--num-width))));
+  --type: clamp(13px, calc((var(--dist) - var(--space)) / var(--num-width)), var(--max-type));
+  width: max-content;
+  max-width: 100%;
+  justify-self: center;
+  position: relative;
+  gap: var(--space);
+  font-variant-numeric: tabular-nums;
+}
+.motionRows.pattern .digits {
+  --dist: var(--slot);
+  min-width: calc(var(--dist) * var(--count) - var(--space));
+  justify-content: flex-start;
+}
+.motionRows .digits[style] {
+  min-width: calc(var(--dist) * var(--steps) - var(--space));
+}
+.motionRows .track .cell {
+  width: calc(var(--dist) - var(--space));
+  min-width: 0;
+  flex-shrink: 0;
+  min-height: 0;
+  height: clamp(30px, calc(var(--type) * 1.79), 116px);
+  padding: 0;
+  line-height: 1.12;
+  border: none;
+  color: var(--ink);
+  font:
+    570 var(--type)/1.12 Inter,
+    'PingFang SC',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  border-radius: clamp(5px, 0.32em, 17px);
+  transition:
+    background-color 0.34s ease,
+    color 0.28s ease;
+}
+.motionRows .track .cell > span {
+  white-space: nowrap;
+  animation: none;
+  display: block;
+}
+.motionRows .track .cell.changed > span,
+.threshold .equation {
+  animation: appearValue 0.32s cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+.motionRows .axis .cell {
+  font-size: min(21px, var(--type));
+  height: 1.55em;
+  color: var(--dim);
+  font-weight: 500;
+}
+.motionRows .track .cell.placeholder {
+  color: var(--mutedLine);
+}
+.motionRows .track .cell.done {
+  color: var(--spot);
+  background: var(--tint);
+}
+.motionRows .track .cell.accentValue {
+  color: var(--spot);
+  font-weight: 660;
+}
+.motionRows .track .cell.hot {
+  background: var(--spot);
+  color: var(--onspot);
+}
+.motionRows .track .cell sub {
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  font:
+    530 clamp(11px, 1.9cqw, 15px)/1.25 Inter,
+    'PingFang SC',
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--spot);
+}
+@container (max-width:630px) {
+  .motionRows .lines {
+    --key: clamp(44px, calc(var(--label-units) * 14px + 10px), 78px);
+    --free: calc(100cqw - var(--key) - 5px);
+    --space: 3px;
+    gap: 14px;
+  }
+  .motionRows .lines .track {
+    grid-template-columns: var(--key) minmax(0, 1fr);
+  }
+  .motionRows .track .lab {
+    padding-right: 8px;
+    font-size: 13px;
+  }
+  .motionRows .digits {
+    --type: clamp(12px, calc((var(--dist) - var(--space)) / var(--num-width)), min(36px, var(--max-type)));
+  }
+  .motionRows .track.marked {
+    padding-bottom: 17px;
+  }
+  .motionRows .track .cell {
+    height: clamp(29px, calc(var(--type) * 1.73), 72px);
+  }
+  .motionRows .axis .cell {
+    font-size: min(16px, var(--type));
+    height: 1.5em;
+  }
+  .motionRows.tight .lines {
+    gap: 6px;
+  }
+  .motionRows.pattern .lines {
+    gap: 3px;
+  }
+}
+@container (max-width:420px) {
+  .motionRows .lines {
+    --space: 2px;
+  }
+  .motionRows .packed .digits {
+    --type: clamp(11px, calc((var(--dist) - 1px) / var(--num-width)), 18px);
+  }
+}
+@container (max-width:450px) {
+  .motionRows.bonus .lines {
+    --free: calc(100cqw - 5px);
+  }
+  .motionRows.bonus .lines .track {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .motionRows.bonus .lines .lab {
+    text-align: center;
+    padding: 0;
+  }
+}
+.motionRows .lines {
+  align-content: center;
+  min-height: calc((var(--max-type) * 1.79 + 10px) * var(--depth) + var(--marks) * 24px + 2px);
+}
+.motionRows.pattern .lines {
+  min-height: calc((var(--max-type) * 1.79 + 5px) * var(--depth) + 10px);
+}
+.motionRows.bitwise .track.marked {
+  padding-bottom: 0;
+}
+
+.motionRows.bitwise .lines {
+  --free: calc(100cqw - var(--key) - 35px);
+  min-height: calc(46px * var(--depth));
+}
+@container (max-width:630px) {
+  .motionRows .lines {
+    min-height: calc((min(34px, var(--max-type)) * 1.73 + 7px) * var(--depth) + var(--marks) * 17px + 6px);
+  }
+  .motionRows .lines .track.marked {
+    padding-bottom: 17px;
+  }
+  .motionRows.tight .lines .track .cell {
+    height: clamp(28px, calc(var(--type) * 1.56), 42px);
+  }
+  .motionRows .lines .track .cell {
+    max-height: 57px;
+  }
+  .motionRows.tight .lines {
+    gap: 6px;
+  }
+  .motionRows.bitwise .lines {
+    min-height: calc(40px * var(--depth));
+  }
+  .motionRows.bitwise .lines .track.marked {
+    padding-bottom: 0;
+  }
+}
+@media (max-height: 840px) and (min-width: 761px) {
+  .watching .reader {
+    padding-top: 6px;
+  }
+  .watching .reader .theatre:not(.bigplay) .aim {
+    margin: 4px auto;
+    font-size: clamp(22px, 2.1vw, 27px);
+  }
+  .theatre:not(.bigplay) .visualStage {
+    min-height: 27dvh;
+    padding: 6px 0;
+  }
+  .theatre:not(.bigplay) .visualStage > svg {
+    max-height: 31dvh;
+  }
+  .theatre:not(.bigplay) :is(.explain, .reserveCaption) {
+    min-height: 80px;
+  }
+  .theatre .lessonActions {
+    margin-top: 15px;
+    padding-top: 10px;
+  }
+}
+.motionRows.plain .track .lab {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.motionRows.plain .digits {
+  grid-column: 2;
+}
+@container (max-width:450px) {
+  .motionRows.bonus .lines {
+    min-height: calc(88px * var(--depth));
+  }
+}

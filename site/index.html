@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        const x = JSON.parse(localStorage.getItem('buxu.appearance') || '{}')
+        document.documentElement.dataset.mode =
+          !x.mode || x.mode === 'light' || (x.mode === 'system' && !matchMedia('(prefers-color-scheme: dark)').matches)
+            ? 'light'
+            : 'dark'
+      } catch {}
+    </script>
+    <style>
+      html[data-mode='dark'] {
+        background: #141516;
+      }
+    </style>
+    <meta property="og:title" content="步序 · 算法自习室" />
+    <meta property="og:description" content="166 道算法题。看动画推演，自己写 Python，直接跑测试。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/MochiaoChen/buxu/main/docs/oranges.png" />
+    <title>步序 · CMP245 算法自习室</title>
+    <meta
+      name="description"
+      content="从第一行 Python 到独立解决 166 道算法题。逐步推演、实际编程、自动判题与复习。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%23006bea' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='11'/%3E%3Ccircle cx='16' cy='16' r='4'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23ffffff'/%3E%3Ccircle cx='8' cy='24' r='2' fill='%23006bea'/%3E%3C/g%3E%3C/svg%3E"
+    />
+  </head>
+  <body style="margin: 0">
+    <div id="root"></div>
+    <script type="module" src="./main.jsx"></script>
+  </body>
+</html>

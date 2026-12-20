@@ -1,0 +1,178 @@
+.ruleLab {
+  max-width: 660px;
+  margin-block: 1rem;
+  border-block: 1px solid var(--line);
+  text-align: left;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.ruleLab > summary {
+  font-size: 1rem;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 12px 5px 12px 0;
+}
+.ruleLab > summary svg {
+  transition: transform 180ms ease;
+}
+.rlBody {
+  container-type: inline-size;
+  padding-block: 2px 6px;
+  animation: rlReveal 180ms ease-out;
+}
+.rlInputs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 14px 0;
+}
+.rlInputs button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 500 1rem var(--code);
+  background: var(--panel);
+}
+.rlInputs button[aria-pressed='true'] {
+  background: var(--spot);
+  border-color: var(--spot);
+  color: var(--onspot);
+}
+.rlCaption,
+.rlNote {
+  font-size: 0.94rem;
+  color: var(--text);
+}
+.rlRules {
+  margin: 8px 0 12px;
+  display: grid;
+  gap: 4px;
+}
+.rlRules button {
+  display: grid;
+  grid-template-columns: 1.25em minmax(0, 1fr) auto 1.25em;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  min-height: 46px;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--soft);
+  font-size: 0.94rem;
+}
+.rlRules button[aria-disabled='true'] {
+  cursor: default;
+}
+.rlRules button[data-state='hit'] {
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--spot);
+}
+.rlRules svg,
+.rlRules button[data-state='hit'] .rlState {
+  color: var(--spot);
+}
+.rlIndex,
+.rlWord {
+  font-family: var(--code);
+}
+.rlIndex,
+.rlState,
+.rlRules button[data-state='skip'] {
+  color: var(--dim);
+}
+.rlCondition {
+  display: flex;
+  gap: 0 10px;
+  flex-wrap: wrap;
+}
+.rlRules button:not([data-state='skip']) .rlState {
+  animation: rlReveal 180ms ease-out backwards;
+}
+.rlOutput {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+}
+.rlOutput > div {
+  display: flex;
+  align-items: center;
+  gap: 0 10px;
+  padding: 8px 12px;
+  flex-wrap: wrap;
+}
+.rlOutput strong {
+  font: 600 1rem var(--code);
+  color: var(--ink);
+}
+.rlOutput > div:first-child {
+  background: var(--goodBg);
+}
+.rlOutput > div:first-child strong {
+  color: var(--good);
+}
+.rlOutput[data-correct='false'] > div:first-child {
+  background: var(--errBg);
+}
+.rlOutput[data-correct='false'] > div:first-child strong {
+  color: var(--bad);
+}
+.rlReset {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+.rlReset svg.lucide {
+  width: 15px;
+}
+@container (max-width: 24rem) {
+  .rlCondition,
+  .rlOutput > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 19rem) {
+  .rlInputs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rlRules button {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+}
+@media (hover: hover) {
+  .ruleLab > summary:hover,
+  .rlReset:hover {
+    color: var(--spot);
+  }
+  .rlRules button[aria-disabled='false']:hover,
+  .rlInputs button[aria-pressed='false']:hover {
+    box-shadow: inset 0 0 0 1px var(--spot);
+  }
+}
+@keyframes rlReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruleLab .rlState,
+  .ruleLab .rlBody {
+    animation: none !important;
+  }
+  .ruleLab > summary svg {
+    transition: none;
+  }
+}

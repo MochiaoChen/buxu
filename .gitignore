@@ -1,0 +1,13 @@
+node_modules/
+dist/
+__pycache__/
+.DS_Store
+*.zip
+手机预览.png
+# Runtime files are restored from the lockfile by predev and prebuild.
+/site/public/pyodide/
+/playwright-report/
+/test-results/
+*.log
+.env
+.env.*

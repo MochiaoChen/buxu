@@ -1,0 +1,51 @@
+.mx-board {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+.mx-board .mx-cell,
+.mx-board text {
+  transition:
+    fill 0.22s ease-out,
+    stroke 0.22s ease-out;
+}
+.mx-board .mx-move {
+  transition: transform 0.4s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.mx-board .mx-bounds {
+  transition:
+    x 0.35s ease,
+    y 0.35s ease,
+    width 0.35s ease,
+    height 0.35s ease;
+}
+.mx-board .mx-enter {
+  animation: mx-number 0.32s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+.mx-board .mx-stroke {
+  stroke-dasharray: 1;
+  animation: mx-paint 0.22s ease-out both;
+}
+@keyframes mx-number {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes mx-paint {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx-board * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

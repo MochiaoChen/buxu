@@ -1,0 +1,193 @@
+.exampleFig {
+  container-type: inline-size;
+  margin: auto;
+  width: 100%;
+  max-width: 660px;
+  font-variant-numeric: tabular-nums;
+}
+.hand {
+  max-width: 480px;
+  margin: auto;
+}
+.handHead,
+.readingSum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--dim);
+  font-size: clamp(14px, 3.2cqw, 17px);
+  line-height: 1.5;
+}
+.readingSum {
+  margin-top: 12px;
+}
+.handHead {
+  margin-bottom: 6px;
+}
+.readingSum strong {
+  color: var(--spot);
+}
+.score {
+  display: flex;
+  gap: clamp(10px, 3cqw, 18px);
+  align-items: center;
+  margin-top: 5px;
+}
+.score .playingCard {
+  display: grid;
+  place-items: center;
+  font-weight: 610;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: clamp(15px, 3.5cqw, 19px);
+  height: 2.1em;
+  width: 1.67em;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+.score .barSpace {
+  flex: 1;
+}
+.score .barSpace div {
+  height: clamp(8px, 2.4cqw, 13px);
+  background: var(--line);
+  border-radius: 4px;
+  transition:
+    width 0.44s cubic-bezier(0.2, 0.8, 0.3, 1),
+    background 0.32s;
+}
+.score.feeding .barSpace div {
+  background: color-mix(in srgb, var(--spot) 36%, var(--panel));
+}
+.score.target .barSpace div,
+.score.target .playingCard {
+  background: var(--spot);
+  color: var(--onspot);
+  border-color: transparent;
+}
+.score .odds {
+  text-align: right;
+  width: 5.3em;
+  color: var(--dim);
+  font-size: clamp(15px, 4cqw, 21px);
+}
+.score.target .odds {
+  font-weight: 600;
+  color: var(--spot);
+}
+.dictionary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4cqw, 32px);
+  font-size: clamp(16px, 4.65cqw, 26px);
+  font-weight: 490;
+  color: var(--dim);
+}
+.dictionary .used,
+.breakLine .possible {
+  color: var(--spot);
+  font-weight: 640;
+}
+.breakLine {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  line-height: 1;
+  font-size: clamp(21px, 7.6cqw, 48px);
+  margin: clamp(25px, 7cqw, 48px) 0 1.65em;
+  font-weight: 540;
+  text-align: center;
+}
+.breakLine i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0.25em;
+  width: calc(100% * var(--length) / var(--count));
+  left: calc(100% * var(--from) / var(--count));
+  background: var(--spot);
+  transition:
+    left 0.38s,
+    width 0.38s;
+}
+.breakLine > div {
+  position: relative;
+  padding: 0.24em 0;
+  transition: color 0.3s;
+}
+.breakLine > .inside {
+  color: var(--onspot);
+}
+.breakLine small {
+  position: absolute;
+  inset: calc(100% + 0.46em) 0 auto;
+  font-size: 0.62em;
+  color: var(--dim);
+}
+.wordCut,
+.farmMath,
+.flockUnit {
+  font-size: clamp(14px, 4.7cqw, 22px);
+  text-align: center;
+  font-weight: 540;
+  animation: appearValue 0.32s ease-out;
+}
+.animal {
+  display: block;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  line-height: 1.4;
+}
+.animalSum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(30px, 10cqw, 80px);
+  margin-bottom: 26px;
+  font-size: clamp(20px, 6cqw, 34px);
+}
+.animalSum div {
+  text-align: center;
+  font-size: clamp(15px, 3.5cqw, 19px);
+  font-weight: 500;
+  color: var(--dim);
+}
+.animalSum b {
+  display: block;
+  font-size: clamp(30px, 8.6cqw, 52px);
+  color: var(--ink);
+  font-weight: 570;
+}
+.farm .animal {
+  font-size: clamp(37px, 11cqw, 68px);
+}
+.flock {
+  display: grid;
+  grid-template-columns: clamp(46px, 14cqw, 84px) repeat(var(--cols), 1fr);
+  align-items: center;
+  justify-items: center;
+  min-height: 2.3em;
+  font-size: clamp(14px, 4.5cqw, 28px);
+  font-weight: 560;
+  text-align: center;
+  gap: 2px;
+}
+.flock .wanted {
+  border-radius: 0.34em;
+  background: var(--spot);
+  color: var(--onspot);
+  padding: 0.26em 0;
+  width: 100%;
+}
+.flock > span:first-child {
+  color: var(--dim);
+  font-size: clamp(13px, 4cqw, 18px);
+}
+.flock .animal {
+  font-size: 1.4em;
+}
+.flockUnit {
+  color: var(--dim);
+  margin-top: 15px;
+  font-size: clamp(14px, 4cqw, 18px);
+}

@@ -1,0 +1,560 @@
+.firstLesson {
+  --turn: cubic-bezier(0.22, 0.74, 0.18, 1);
+  --tileRadius: clamp(10px, 1.2vw, 17px);
+  max-width: 752px;
+  width: calc(100% - 88px);
+  margin: 0 auto;
+  padding: clamp(18px, 4.4vh, 58px) 0 40px;
+}
+.firstLesson .textLink {
+  min-height: 44px;
+}
+.lessonBar,
+.lessonBar .textLink {
+  font-size: 14px;
+  color: var(--dim);
+}
+.lessonBar strong {
+  color: var(--ink);
+  font-weight: 590;
+}
+.primerTicks {
+  display: flex;
+  gap: 5px;
+  margin: 6px 0 clamp(28px, 5.4vh, 62px);
+}
+.primerTicks i {
+  flex: 1;
+  height: 3px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.primerTicks i::before {
+  display: block;
+  content: '';
+  height: 100%;
+  background: var(--spot);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.42s var(--turn);
+}
+.primerTicks .past::before {
+  transform: scaleX(1);
+}
+.firstLesson h1 {
+  font: 640 clamp(32px, 3.65vw, 48px)/1.23 var(--serif);
+  letter-spacing: -0.042em;
+  outline: none;
+  text-wrap: balance;
+}
+.firstLesson p,
+.lessonHint {
+  color: var(--text);
+  line-height: 1.68;
+  font-size: var(--measure);
+  text-wrap: pretty;
+}
+.firstLesson section > p {
+  font-size: calc(var(--measure) + 1px);
+  margin: 14px 0 0;
+  max-width: 40em;
+}
+.firstLesson .btn {
+  min-height: 46px;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 550;
+  border-radius: 11px;
+  padding-inline: 20px;
+}
+.firstLesson .btn.primary {
+  border-color: transparent;
+  background: var(--spot);
+  color: var(--onspot);
+}
+.firstLesson .btn.primary:enabled:hover {
+  background: color-mix(in srgb, var(--spot) 89%, var(--ink));
+}
+
+/* Keep the input and its actual Python output in the same reading column. */
+.helloBox {
+  margin-top: clamp(26px, 4.4vh, 54px);
+  padding: 15px 0 0;
+  border-top: 1px solid var(--line);
+}
+.helloTools .ico {
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+}
+.helloBox small {
+  font-size: 14px;
+  color: var(--dim);
+  font-weight: 520;
+}
+.helloBox textarea,
+.helloResult.output pre {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font: 540 clamp(22px, 2.65vw, 36px)/1.48 var(--code);
+  font-variant-ligatures: none;
+  letter-spacing: -0.04em;
+  padding: 0;
+}
+.helloBox textarea {
+  min-height: 2.25em;
+  max-height: 10em;
+  field-sizing: content;
+  padding: 0.26em 0;
+  caret-color: var(--spot);
+  border-radius: 0;
+  resize: vertical;
+  outline: none;
+  border-bottom: 2px solid var(--line);
+  transition: border-color 0.16s;
+}
+.helloBox textarea:focus {
+  border-color: var(--spot);
+}
+.helloRun {
+  margin-top: 20px;
+}
+.helloRun .btn svg.lucide {
+  height: 15px;
+  width: 15px;
+}
+.helloRun .btn:enabled:hover svg.lucide {
+  transform: none;
+}
+.helloResult.output {
+  margin-top: clamp(22px, 3.6vh, 40px);
+  padding: 19px 0 0;
+  border-top: 1px solid var(--line);
+  max-height: 215px;
+  overflow: auto;
+}
+.helloResult.output pre {
+  margin: 8px 0 0;
+  color: var(--spot);
+}
+.helloResult.hasError pre {
+  color: var(--bad);
+  font-size: var(--measure);
+}
+.helloAfter {
+  margin-top: 18px;
+}
+.helloAfter .textLink {
+  margin-left: auto;
+}
+.helloAfter p {
+  margin: 0 0 10px;
+}
+.helloAfter .accent {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Numbers live on the page itself. A selected group shares one solid shape. */
+.boardPaper {
+  padding: clamp(42px, 8.6vh, 94px) 0 clamp(20px, 3.5vh, 43px);
+}
+.lessonGrid {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+}
+.lessonGrid .numTile {
+  min-width: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font: 540 clamp(40px, 5.4vw, 70px)/1 var(--serif);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  min-height: 52px;
+  color: var(--ink);
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: var(--tileRadius);
+}
+.lessonGrid .numTile:disabled {
+  opacity: 1;
+}
+.lessonGrid .numTile::before {
+  content: '';
+  position: absolute;
+  inset: 0 4%;
+  border-radius: var(--tileRadius);
+  background: var(--spot);
+  opacity: 0;
+  transform: scale(0.86);
+  transition:
+    opacity 0.15s,
+    transform 0.28s var(--turn),
+    border-radius 0.22s;
+}
+.numTile .tileValue {
+  position: relative;
+  transition: color 0.16s;
+  padding-right: 0.06em;
+}
+.lineOfNumbers .numTile {
+  height: clamp(88px, 10.4vw, 134px);
+}
+.numTile.picked::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.numTile.picked .tileValue {
+  color: var(--onspot);
+}
+.firstLesson .retryTile {
+  color: var(--bad);
+}
+.numTile.retryTile::before {
+  transform: scale(1);
+  background: transparent;
+  border: 2px solid var(--bad);
+  opacity: 1;
+}
+.numTile .miniIndex,
+.numTile .rowLabel,
+.numTile .colLabel {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+  font: 460 16px/1.3 var(--code);
+  letter-spacing: 0;
+  color: var(--dim);
+}
+.numTile .rowLabel {
+  top: 50%;
+  left: -22px;
+  transform: translate(-50%, -50%);
+}
+.numTile .colLabel {
+  top: -28px;
+}
+.numTile.picked .miniIndex,
+.numTile .selectedAxis {
+  color: var(--spot);
+  font-weight: 730;
+}
+.boardPaper .expression {
+  margin-top: clamp(51px, 7vh, 76px);
+  min-height: 1.4em;
+  text-align: center;
+  color: var(--ink);
+  font: 545 clamp(20px, 2.1vw, 29px)/1.4 var(--code);
+  letter-spacing: -0.035em;
+}
+.expression span {
+  display: inline-block;
+}
+.tablePaper {
+  padding: clamp(14px, 2.4vh, 30px) 0 clamp(12px, 2.4vh, 27px);
+}
+.gridOfNumbers {
+  max-width: 446px;
+  width: calc(100% - 54px);
+  margin-top: 40px;
+}
+.indexKey {
+  color: var(--dim);
+  font-size: 14px;
+  text-align: center;
+}
+.gridOfNumbers .numTile {
+  height: clamp(53px, 7.9vh, 82px);
+  font-size: clamp(27px, 3.2vw, 41px);
+}
+.gridOfNumbers .numTile::before {
+  inset: 2px 5%;
+}
+.gridOfNumbers .joinedAbove::before {
+  top: -1px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.gridOfNumbers .joinedBelow::before {
+  bottom: -1px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.tablePaper .expression {
+  margin-top: 20px;
+}
+.columnStroke,
+.rowStroke {
+  position: absolute;
+  pointer-events: none;
+  border-radius: var(--tileRadius);
+  transform-origin: top;
+  z-index: -1;
+}
+.columnStroke {
+  width: 22.5%;
+  left: 26.25%;
+  top: 2px;
+  bottom: 2px;
+}
+.columnStroke.complete {
+  background: var(--spot);
+}
+.columnStroke.third {
+  left: 51.25%;
+  background: var(--tint);
+}
+.rowStroke {
+  top: calc(100% / 3 + 2px);
+  height: calc(100% / 3 - 4px);
+  left: 1.25%;
+  right: 1.25%;
+  transform-origin: left;
+  background: var(--tint);
+}
+.lengthChoices {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  justify-content: center;
+}
+.lengthChoices button {
+  width: 22%;
+  max-width: 92px;
+  min-height: 45px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: var(--measure);
+  font-weight: 535;
+}
+.lengthChoices .picked {
+  background: var(--spot);
+  color: var(--onspot);
+  border-color: transparent;
+}
+.lengthChoices .retryTile {
+  border-color: var(--bad);
+}
+.lessonHint {
+  display: flex;
+  gap: 10px;
+  min-height: 3.65em;
+  align-items: start;
+}
+.lessonHint svg {
+  color: var(--spot);
+  margin-top: 4px;
+}
+.lessonHint.tryAgain {
+  color: var(--bad);
+}
+.firstActions {
+  padding-top: 16px;
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.firstActions .textLink {
+  color: var(--dim);
+}
+@media (hover: hover) {
+  .firstLesson .textLink:hover {
+    color: var(--spot);
+  }
+  .numTile:enabled:not(.picked, .retryTile):hover::before {
+    background: var(--tint);
+    opacity: 1;
+    transform: scale(1);
+  }
+  .lengthChoices button:not(.picked, .retryTile):hover {
+    border-color: var(--spot);
+  }
+}
+@media (max-width: 760px) {
+  .firstLesson {
+    width: calc(100% - 40px);
+    padding: 10px 0 30px;
+  }
+  .primerTicks {
+    margin: 3px 0 26px;
+    gap: 4px;
+  }
+  .lessonBar,
+  .lessonBar .textLink {
+    font-size: clamp(11px, 3.25vw, 14px);
+  }
+  .firstLesson h1 {
+    font-size: clamp(26px, 7.5vw, 38px);
+    line-height: 1.32;
+  }
+  .firstLesson section > p {
+    font-size: var(--measure);
+    margin-top: 11px;
+  }
+  .firstLesson .btn {
+    padding-inline: 16px;
+  }
+  .helloBox {
+    margin-top: 22px;
+    padding-top: 8px;
+  }
+  .helloBox textarea,
+  .helloResult.output pre {
+    font-size: clamp(18px, 6.5vw, 32px);
+  }
+  .helloBox textarea {
+    resize: none;
+  }
+  .helloAfter {
+    margin-top: 12px;
+  }
+  .boardPaper:not(.tablePaper) {
+    padding-block: clamp(38px, 7vh, 74px) 24px;
+  }
+  .lineOfNumbers .numTile {
+    height: clamp(64px, 21vw, 120px);
+    font-size: clamp(29px, 9.5vw, 60px);
+  }
+  .gridOfNumbers .numTile {
+    font-size: clamp(25px, 7.8vw, 38px);
+  }
+  .numTile .miniIndex,
+  .numTile .rowLabel,
+  .numTile .colLabel {
+    font-size: 14px;
+  }
+  .numTile .rowLabel {
+    left: -17px;
+  }
+  .gridOfNumbers {
+    margin-top: 34px;
+    width: calc(100% - 38px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .indexKey {
+    font-size: 13px;
+  }
+  .tablePaper .expression {
+    margin-top: 15px;
+  }
+  .lessonHint {
+    min-height: 4.25em;
+  }
+  .lengthChoices {
+    gap: 6px;
+  }
+  .firstActions {
+    padding-top: 10px;
+    margin-top: 12px;
+  }
+}
+@media (max-height: 730px) {
+  .firstLesson {
+    padding-block: 6px 16px;
+  }
+  .primerTicks {
+    margin-bottom: 18px;
+  }
+  .tablePaper {
+    padding-block: 9px;
+  }
+  .gridOfNumbers .numTile {
+    height: 48px;
+  }
+  .gridOfNumbers {
+    margin-top: 31px;
+  }
+  .tablePaper .expression {
+    margin-top: 11px;
+  }
+  .lessonHint {
+    min-height: 3.3em;
+  }
+  .helloResult.output {
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .firstLesson h1,
+  .firstLesson section > p,
+  .helloResult.output pre,
+  .lessonHint span,
+  .boardPaper .expression span {
+    animation: firstRise 0.32s var(--turn) backwards;
+  }
+  .firstLesson section > p {
+    animation-delay: 45ms;
+  }
+  .lessonGrid .numTile {
+    animation: firstRise 0.32s calc(var(--j) * 24ms) var(--turn) backwards;
+  }
+  .numTile .miniIndex,
+  .numTile .rowLabel,
+  .numTile .colLabel {
+    animation: firstRise 0.34s var(--turn) backwards;
+  }
+  .columnStroke.complete {
+    animation: firstColumn 0.42s var(--turn) backwards;
+  }
+  .rowStroke {
+    animation: firstRow 0.45s var(--turn) backwards;
+  }
+  .columnStroke.third {
+    animation-delay: 0.15s;
+  }
+  .numTile.retryTile .tileValue,
+  .lengthChoices .retryTile {
+    animation: firstRetry 0.26s ease-out;
+  }
+  .helloResult.output pre {
+    animation: firstReveal 0.4s var(--turn) backwards;
+  }
+}
+@keyframes firstRise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes firstReveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes firstColumn {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes firstRow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes firstRetry {
+  25%,
+  75% {
+    translate: -3px 0;
+  }
+  50% {
+    translate: 3px 0;
+  }
+}
